@@ -1,0 +1,17 @@
+name: Remove stale WAL Android Launcher 1.0.13 release
+on:
+  push:
+    paths:
+      - ".github/workflows/remove-stale-v1.0.13-release.yml"
+permissions:
+  contents: write
+jobs:
+  remove-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete only stale v1.0.13 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --method DELETE repos/wal-studio/wayward-launcher-official/releases/463972072
